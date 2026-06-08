@@ -726,7 +726,7 @@
   .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .fld { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
   .fld label { color: rgba(255,255,255,0.72); font-size: 0.84rem; font-weight: 700; }
-  .fld input, .fld select {
+  .fld input, .fld select, .fld textarea {
     background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.18);
     color: #fff; padding: 13px 16px; border-radius: 12px;
@@ -734,8 +734,9 @@
     outline: none; width: 100%;
     transition: border-color .2s, background .2s;
   }
-  .fld input::placeholder { color: rgba(255,255,255,0.3); }
-  .fld input:focus, .fld select:focus { border-color: var(--gold-light); background: rgba(255,255,255,0.1); }
+  .fld input::placeholder, .fld textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .fld textarea { min-height: 96px; resize: vertical; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--gold-light); background: rgba(255,255,255,0.1); }
   .fld select option { background: #0f2d0f; color: #fff; }
 
   .submit-btn {
@@ -757,6 +758,25 @@
   .success-box .big-check { font-size: 3.5rem; margin-bottom: 12px; }
   .success-box h3 { font-size: 1.4rem; color: #7dff7d; margin-bottom: 10px; }
   .success-box p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7; }
+
+  /* ─── Autocomplete Dropdowns ─── */
+  .suggestions-dropdown {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .suggestions-dropdown div {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+  }
+  .suggestions-dropdown div:hover {
+    background-color: #f5f5f5;
+  }
+  .suggestions-dropdown div.highlighted {
+    background-color: #e8f5e9;
+    font-weight: 500;
+  }
 
   /* ─── FAQ ─── */
   .faq { background: #f5f3f0; }
@@ -1007,7 +1027,7 @@
     <img src="prakriti_logo.png" alt="Prakriti Herbal" style="height: 48px; width: auto;">
     <span class="nav-logo-text">🌿 Prakriti Herbal</span>
   </div>
-  <a class="nav-btn" href="#quick-form">🎁 मुफ्त सलाह पाएं</a>
+  <a class="nav-btn" href="#quick-form">🎁 अभी ऑर्डर करें</a>
 </nav>
 
 <!-- HERO -->
@@ -1022,7 +1042,7 @@
       आयुर्वेदिक दवा जो fat burn करती है, metabolism तेज़ करती है और पाचन सुधारती है — बिना किसी side effect के।
     </p>
     <div class="hero-form-wrapper" id="quick-form">
-      <div class="hero-form-title">⚡ अभी Free Consultation लें</div>
+      <div class="hero-form-title">⚡ अभी ऑर्डर करें </div>
       <div class="hero-form-fld">
         <label>नाम *</label>
         <input type="text" id="qf_name" placeholder="आपका नाम">
@@ -1065,7 +1085,7 @@
       </div>
       <div class="hero-highlight">
         <strong>ऑनलाइन एक्सपर्ट सपोर्ट</strong>
-        <span>Free consultation और WhatsApp पर मदद।</span>
+        <span>Order confirmation और WhatsApp पर मदद।</span>
       </div>
       <div class="hero-highlight">
         <strong>100% आयुर्वेदिक</strong>
@@ -1078,7 +1098,7 @@
     </div>
 
     <div class="hero-cta-row">
-      <a class="btn-gold" href="#quick-form">🎁 मुफ्त सलाह पाएं</a>
+      <a class="btn-gold" href="#quick-form">🎁 अभी ऑर्डर करें</a>
       <a class="btn-outline" href="#pricing">सभी प्लान देखें ↓</a>
     </div>
   </div>
@@ -1807,7 +1827,7 @@
 <!-- URGENCY BANNER -->
 <div class="urgency-banner">
   <h2>⚡ सीमित समय का ऑफर — जल्दी करें!</h2>
-  <p>आज Free Consultation लेने पर Special Discount और Free Green Tea Sample पाएं</p>
+  <p>आज ऑर्डर करने पर Special Discount और Free Green Tea Sample पाएं</p>
   <div class="countdown">
     <div class="cd-box"><div class="cd-n" id="cdh">09</div><div class="cd-l">घंटे</div></div>
     <div class="cd-box"><div class="cd-n" id="cdm">47</div><div class="cd-l">मिनट</div></div>
@@ -1819,9 +1839,9 @@
 <!-- LEAD FORM -->
 <section class="lead-section" id="order">
   <div class="center">
-    <div class="sec-label">Free Consultation</div>
+    <div class="sec-label">Order Now</div>
     <h2 class="sec-title">अपना <span style="color:var(--gold-light)">Transformation</span> आज शुरू करें</h2>
-    <p class="sec-sub">अपनी details भरें — हमारा आयुर्वेदिक expert 24 घंटे में call करेगा और आपको<br>बिल्कुल FREE personalised weight loss plan देगा।</p>
+    <p class="sec-sub">अपनी details भरें — हमारी टीम 24 घंटे में आपसे call करेगी और आपका order confirm करेगी।</p>
   </div>
 
   <div class="form-wrap" style="margin-top:40px">
@@ -1838,8 +1858,34 @@
       </div>
 
       <div class="fld">
-        <label>वर्तमान वज़न (kg)</label>
-        <input type="number" id="f_weight" placeholder="जैसे: 80" min="30" max="300">
+        <label>पिनकोड *</label>
+        <div style="position:relative;">
+          <input type="text" id="f_pincode" placeholder="जैसे: 110001" maxlength="6" oninput="onPincodeInput(this.value)" autocomplete="off">
+          <div id="pincode-suggestions" class="suggestions-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:4px; max-height:200px; overflow-y:auto; z-index:1000;"></div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>राज्य (State) *</label>
+        <div style="position:relative;">
+          <input type="text" id="f_state_search" placeholder="राज्य खोजें या चुनें" oninput="filterStates(this.value)" autocomplete="off" style="cursor:pointer;">
+          <select id="f_state" style="display:none;" onchange="onStateChange(this.value)"></select>
+          <div id="state-suggestions" class="suggestions-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:4px; max-height:200px; overflow-y:auto; z-index:1000;"></div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>शहर (City) *</label>
+        <div style="position:relative;">
+          <input type="text" id="f_city_search" placeholder="शहर खोजें या चुनें" oninput="filterCities(this.value)" autocomplete="off" style="cursor:pointer;">
+          <select id="f_city" style="display:none;" onchange="onCityChange(this.value)"></select>
+          <div id="city-suggestions" class="suggestions-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ccc; border-radius:4px; max-height:200px; overflow-y:auto; z-index:1000;"></div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>डिलीवरी पता *</label>
+        <textarea id="f_address" placeholder="अपना पूरा पता लिखें"></textarea>
       </div>
 
       <div class="fld">
@@ -1867,15 +1913,15 @@
       </div>
 
       <button class="submit-btn" onclick="submitLead()">
-        🌿 मुझे Free Consultation चाहिए →
+        🌿 अभी ऑर्डर करें →
       </button>
       <p class="form-note">🔒 आपकी जानकारी 100% सुरक्षित है। हम कभी spam नहीं करते।</p>
     </div>
 
     <div class="success-box" id="success-box">
       <div class="big-check">✅</div>
-      <h3>शुक्रिया! जल्द ही Call आएगी</h3>
-      <p>हमारा आयुर्वेदिक expert <strong style="color:var(--gold-light)">24 घंटों में</strong> आपको call करेगा और आपका FREE personalised weight loss plan तैयार करेगा। <br><br>📱 अपना फोन पास रखें!</p>
+      <h3>धन्यवाद! आपका ऑर्डर request मिल गया</h3>
+      <p>आपका <strong style="color:var(--gold-light)">Order ID: <span id="success-order-id">ORDER-PENDING</span></strong><br><br>हमारी टीम <strong style="color:var(--gold-light)">24 घंटों के भीतर</strong> आपको call करके ऑर्डर confirm करेगी। <br><br>📱 अपना फोन पास रखें!</p>
     </div>
   </div>
 </section>
@@ -1936,7 +1982,7 @@
 
 <!-- STICKY FLOAT -->
 <div class="sticky-float" id="sfloat">
-  <a href="#order">🌿 Free Consultation लें →</a>
+  <a href="#order">🌿 अभी ऑर्डर करें →</a>
 </div>
 <div class="scroll-top" id="scrollTopBtn" title="Scroll" onclick="scrollToMiddle()">
   <span>↓</span>
@@ -2126,20 +2172,33 @@ async function submitQuickForm(){
     alert('⚠️ अभी NeoDove से कनेक्ट नहीं हो पाया। आपका lead local में save हो गया है।');
   }
 
+  let orderId = 'ORDER-PENDING';
   if(window.saveLeadToFirestore){
-    const saved = await window.saveLeadToFirestore(leadData);
-    if(!saved) console.warn('Firestore save failed for quick form', leadData);
+    const result = await window.saveLeadToFirestore(leadData);
+    if(result.saved && result.orderId) {
+      orderId = result.orderId;
+    } else {
+      console.warn('Firestore save failed for quick form', leadData);
+    }
+  }
+
+  if(window.notifyOrderByEmail){
+    const emailSent = await window.notifyOrderByEmail(leadData, orderId);
+    if(!emailSent) console.warn('Quick lead email notification not sent or not configured.');
   }
 }
 
 async function submitLead(){
   const fullName=document.getElementById('f_name').value.trim();
   const phone=document.getElementById('f_phone').value.trim();
+  const pincode=document.getElementById('f_pincode').value.trim();
+  const state=document.getElementById('f_state_search').value.trim();
+  const city=document.getElementById('f_city_search').value.trim();
+  const address=document.getElementById('f_address').value.trim();
   const plan=document.getElementById('f_plan').value;
   const goal=document.getElementById('f_goal').value;
-  const weight=document.getElementById('f_weight').value.trim();
 
-  if(!fullName||!phone||!plan||!goal){
+  if(!fullName||!phone||!pincode||!state||!city||!address||!plan||!goal){
     alert('कृपया सभी ज़रूरी fields (*) भरें।');
     return;
   }
@@ -2147,8 +2206,12 @@ async function submitLead(){
     alert('कृपया valid mobile number डालें।');
     return;
   }
+  if(pincode.length!==6||isNaN(pincode)){
+    alert('कृपया valid 6-digit pincode डालें।');
+    return;
+  }
 
-  const detail2 = `Goal: ${goal}` + (weight ? ` | Weight: ${weight}kg` : '');
+  const detail2 = `Goal: ${goal} | State: ${state} | City: ${city} | Pincode: ${pincode} | Addr: ${address}`;
 
   const neoPayload = {
     name: fullName,
@@ -2180,15 +2243,226 @@ async function submitLead(){
     console.warn('NeoDove submit failed, saved locally', neoPayload);
   }
 
+  let orderId = 'ORDER-PENDING';
+  let docId = null;
   if(window.saveLeadToFirestore){
-    const saved = await window.saveLeadToFirestore(leadData);
-    if(!saved) console.warn('Firestore save failed for bottom form', leadData);
+    const result = await window.saveLeadToFirestore(leadData);
+    if(result.saved && result.orderId) {
+      orderId = result.orderId;
+      docId = result.docId;
+      console.log('Order ID generated:', orderId);
+    } else {
+      console.warn('Firestore save failed for bottom form', leadData);
+    }
+  }
+
+  if(orderId !== 'ORDER-PENDING' && window.sendShiprocketOrderToNetlify){
+    await window.sendShiprocketOrderToNetlify(leadData, docId);
+  }
+
+  if(window.notifyOrderByEmail){
+    const emailSent = await window.notifyOrderByEmail(leadData, orderId);
+    if(!emailSent) console.warn('Order notification email not sent or not configured.');
   }
 
   document.getElementById('form-body').style.display='none';
   const sb=document.getElementById('success-box');
+  document.getElementById('success-order-id').textContent = orderId;
   sb.style.display='block';
   sb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// Initialize state dropdown on page load
+function initializeLocationSelectors() {
+  const states = window.getAllStates ? window.getAllStates() : [];
+  const stateSelect = document.getElementById('f_state');
+  if (stateSelect) {
+    stateSelect.innerHTML = '<option value="" disabled>राज्य चुनें</option>';
+    states.forEach(state => {
+      const opt = document.createElement('option');
+      opt.value = state;
+      opt.textContent = state;
+      stateSelect.appendChild(opt);
+    });
+  }
+}
+
+// Pincode input handler - show suggestions
+async function onPincodeInput(value) {
+  const suggestionsDiv = document.getElementById('pincode-suggestions');
+  if (!suggestionsDiv) return;
+
+  // Hide suggestion list always, as API lookup is authoritative.
+  suggestionsDiv.style.display = 'none';
+
+  if (!value || value.length !== 6 || !/^\d{6}$/.test(value)) {
+    return;
+  }
+
+  if (window.lookupPincodeLocation) {
+    try {
+      const location = await window.lookupPincodeLocation(value);
+      if (location) {
+        setStateCity(location.state, location.city);
+      } else {
+        setStateCity('', '');
+        console.warn('Pincode lookup returned no data for', value);
+      }
+    } catch (err) {
+      console.error('Pincode lookup failed', err);
+      setStateCity('', '');
+    }
+  }
+}
+
+function setStateCity(stateName, cityName) {
+  const stateSearch = document.getElementById('f_state_search');
+  const citySearch = document.getElementById('f_city_search');
+
+  if (stateSearch) stateSearch.value = stateName || '';
+  if (citySearch) citySearch.value = cityName || '';
+
+  if (stateName) {
+    selectState(stateName);
+    if (cityName) {
+      selectCity(cityName);
+    }
+  }
+}
+
+// Select pincode from suggestions
+function selectPincode(pincode) {
+  const pincodeInput = document.getElementById('f_pincode');
+  pincodeInput.value = pincode;
+  const suggestionsDiv = document.getElementById('pincode-suggestions');
+  suggestionsDiv.style.display = 'none';
+  onPincodeInput(pincode);
+}
+
+// Select state and populate cities
+function selectState(stateName) {
+  const stateSelect = document.getElementById('f_state');
+  const stateSearch = document.getElementById('f_state_search');
+  const citySuggestionsDiv = document.getElementById('city-suggestions');
+  
+  if (stateSelect) stateSelect.value = stateName;
+  if (stateSearch) stateSearch.value = stateName;
+  
+  // Populate cities dropdown
+  const cities = window.getCitiesForState ? window.getCitiesForState(stateName) : [];
+  const citySelect = document.getElementById('f_city');
+  if (citySelect) {
+    citySelect.innerHTML = '<option value="" disabled>शहर चुनें</option>';
+    cities.forEach(city => {
+      const opt = document.createElement('option');
+      opt.value = city;
+      opt.textContent = city;
+      citySelect.appendChild(opt);
+    });
+  }
+  
+  // Enable city selector
+  const citySearch = document.getElementById('f_city_search');
+  if (citySearch) citySearch.disabled = false;
+  
+  // Hide state suggestions
+  const stateSuggestionsDiv = document.getElementById('state-suggestions');
+  if (stateSuggestionsDiv) stateSuggestionsDiv.style.display = 'none';
+}
+
+// State input handler - filter and show suggestions
+function filterStates(value) {
+  const stateSearch = document.getElementById('f_state_search');
+  const stateSuggestionsDiv = document.getElementById('state-suggestions');
+  const allStates = window.getAllStates ? window.getAllStates() : [];
+  
+  if (!stateSuggestionsDiv) return;
+  
+  const filtered = allStates.filter(s => s.toLowerCase().includes(value.toLowerCase()));
+  
+  if (value.length === 0 || filtered.length === 0) {
+    stateSuggestionsDiv.style.display = 'none';
+    return;
+  }
+  
+  stateSuggestionsDiv.innerHTML = '';
+  filtered.slice(0, 8).forEach(state => {
+    const div = document.createElement('div');
+    div.textContent = state;
+    div.onclick = () => {
+      selectState(state);
+      onStateChange(state);
+    };
+    stateSuggestionsDiv.appendChild(div);
+  });
+  
+  stateSuggestionsDiv.style.display = 'block';
+}
+
+// City input handler - filter and show suggestions
+function filterCities(value) {
+  const citySearch = document.getElementById('f_city_search');
+  const citySuggestionsDiv = document.getElementById('city-suggestions');
+  const stateSelect = document.getElementById('f_state');
+  const selectedState = stateSelect ? stateSelect.value : '';
+  const allCities = window.getCitiesForState ? window.getCitiesForState(selectedState) : [];
+  
+  if (!citySuggestionsDiv || !selectedState) return;
+  
+  const filtered = allCities.filter(c => c.toLowerCase().includes(value.toLowerCase()));
+  
+  if (value.length === 0 || filtered.length === 0) {
+    citySuggestionsDiv.style.display = 'none';
+    return;
+  }
+  
+  citySuggestionsDiv.innerHTML = '';
+  filtered.slice(0, 8).forEach(city => {
+    const div = document.createElement('div');
+    div.textContent = city;
+    div.onclick = () => selectCity(city);
+    citySuggestionsDiv.appendChild(div);
+  });
+  
+  citySuggestionsDiv.style.display = 'block';
+}
+
+// Select city
+function selectCity(cityName) {
+  const citySelect = document.getElementById('f_city');
+  const citySearch = document.getElementById('f_city_search');
+  
+  if (citySelect) citySelect.value = cityName;
+  if (citySearch) citySearch.value = cityName;
+  
+  const citySuggestionsDiv = document.getElementById('city-suggestions');
+  if (citySuggestionsDiv) citySuggestionsDiv.style.display = 'none';
+}
+
+// Handle state select change
+function onStateChange(value) {
+  selectState(value);
+}
+
+// Handle city select change
+function onCityChange(value) {
+  selectCity(value);
+}
+
+// Close suggestions when clicking outside
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.fld')) {
+    document.getElementById('pincode-suggestions').style.display = 'none';
+    document.getElementById('state-suggestions').style.display = 'none';
+    document.getElementById('city-suggestions').style.display = 'none';
+  }
+});
+
+// Initialize on page load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeLocationSelectors);
+} else {
+  initializeLocationSelectors();
 }
 
 // FAQ
@@ -2214,46 +2488,6 @@ document.querySelectorAll('.ben-card,.testi-card,.step-card,.prob-card,.plan-car
 
 <!-- BMI Calculator Script -->
 <script src="bmi-calculator.js"></script>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCjeKN6beIGtqAHoxKhUkOghsGjJLgu8tQ",
-    authDomain: "prakriti-herbal.firebaseapp.com",
-    projectId: "prakriti-herbal",
-    storageBucket: "prakriti-herbal.firebasestorage.app",
-    messagingSenderId: "506254287519",
-    appId: "1:506254287519:web:4cf6738ac8bb17290078aa",
-    measurementId: "G-N8P0W7ZH46"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  const db = getFirestore(app);
-
-  async function saveLeadToFirestore(data) {
-    try {
-      const docRef = await addDoc(collection(db, 'Lead_Capture_Prakriti_Herbal'), {
-        ...data,
-        createdAt: serverTimestamp()
-      });
-      console.log('Firestore lead saved:', docRef.id, data);
-      return true;
-    } catch (error) {
-      console.error('Firestore save failed', error, data);
-      return false;
-    }
-  }
-
-  window.saveLeadToFirestore = saveLeadToFirestore;
-</script>
+<script type="module" src="order-service.js"></script>
 </body>
 </html>
