@@ -1,0 +1,3 @@
+[build]
+  publish = "prakritiherbal"
+  functions = "netlify/functions"
