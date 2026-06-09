@@ -20,7 +20,11 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-getAnalytics(app);
+try {
+  getAnalytics(app);
+} catch (error) {
+  console.warn('Firebase Analytics initialization failed (non-critical):', error);
+}
 const db = getFirestore(app);
 
 function generateOrderId() {
