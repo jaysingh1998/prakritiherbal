@@ -2257,6 +2257,9 @@ async function submitLead(){
   }
 
   if(orderId !== 'ORDER-PENDING' && window.sendShiprocketOrderToNetlify){
+    console.log('Calling sendShiprocketOrderToNetlify()');
+    console.log('orderId:', orderId);
+    console.log('docId:', docId);
     await window.sendShiprocketOrderToNetlify(leadData, docId);
   }
 

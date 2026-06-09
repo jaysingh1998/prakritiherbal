@@ -160,12 +160,21 @@ async function sendShiprocketOrderToNetlify(orderData, docId) {
         ]
       }
     };
+    
+    console.log('Shiprocket payload before fetch:', payload);
+    
     const response = await fetch(SHIPROCKET_FUNCTION_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
+    
+    console.log('Shiprocket response.status:', response.status);
+    
     const result = await response.json();
+    
+    console.log('Shiprocket response body:', result);
+
     if (!response.ok || !result.success) {
       throw new Error(result.error || 'Shiprocket function failed');
     }
@@ -180,7 +189,7 @@ async function sendShiprocketOrderToNetlify(orderData, docId) {
     }
     return result;
   } catch (error) {
-    console.error('Shiprocket order create failed:', error);
+    console.error('Shiprocket order create exception:', error);
     return { success: false, error: error.message };
   }
 }
