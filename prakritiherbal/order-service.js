@@ -2,6 +2,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/fireba
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
 import { getFirestore, collection, addDoc, serverTimestamp, doc, updateDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 
+console.log('✅ order-service.js: Imports successful, module loading...');
+
 const NEO_DOVE_ENDPOINT = 'https://f3135b6d-5c83-44d6-aa24-7a984859f572.neodove.com/integration/custom/9ffc78c5-f8d4-4e5a-8a15-20df6630283f/leads';
 const FIRESTORE_LEADS_COLLECTION = 'Lead_Capture_Prakriti_Herbal';
 const ORDER_NOTIFICATION_EMAIL = 'prakritiherbal1@gmail.com';
@@ -305,3 +307,10 @@ window.getAllStates = getAllStates;
 window.getCitiesForState = getCitiesForState;
 window.ORDER_NOTIFICATION_EMAIL = ORDER_NOTIFICATION_EMAIL;
 window.sendShiprocketOrderToNetlify = sendShiprocketOrderToNetlify;
+
+console.log('✅ order-service.js: ALL FUNCTIONS EXPORTED TO WINDOW');
+console.log('🔍 Checking window functions:', {
+  sendShiprocketOrderToNetlify: typeof window.sendShiprocketOrderToNetlify,
+  saveLeadToFirestore: typeof window.saveLeadToFirestore,
+  getAllStates: typeof window.getAllStates
+});
