@@ -20,12 +20,26 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+let db = null;
+
 try {
   getAnalytics(app);
 } catch (error) {
   console.warn('Firebase Analytics initialization failed (non-critical):', error);
 }
-const db = getFirestore(app);
+
+try {
+  db = getFirestore(app);
+  console.log('Firebase Firestore initialized successfully');
+} catch (error) {
+  console.error('Firebase Firestore initialization failed:', error);
+  // Create a mock db object so module continues to load
+  db = { 
+    initialized: false, 
+    error: error.message,
+    _isMock: true
+  };
+}
 
 function generateOrderId() {
   const timestamp = Date.now().toString().slice(-8);
@@ -35,6 +49,16 @@ function generateOrderId() {
 
 async function saveLeadToFirestore(data) {
   try {
+    // Check if Firestore is properly initialized
+    if (!db || db._isMock) {
+      console.warn('Firestore not initialized - saving to localStorage only', data);
+      const leads = JSON.parse(localStorage.getItem('prakriti_leads') || '[]');
+      leads.push(data);
+      localStorage.setItem('prakriti_leads', JSON.stringify(leads));
+      const orderId = generateOrderId();
+      return { saved: false, orderId: orderId, docId: null, localStorage: true };
+    }
+
     const orderId = generateOrderId();
     const docRef = await addDoc(collection(db, FIRESTORE_LEADS_COLLECTION), {
       ...data,
@@ -182,14 +206,20 @@ async function sendShiprocketOrderToNetlify(orderData, docId) {
     if (!response.ok || !result.success) {
       throw new Error(result.error || 'Shiprocket function failed');
     }
-    if (result.shiprocketResponse) {
-      await updateDoc(doc(db, FIRESTORE_LEADS_COLLECTION, docId), {
-        shiprocket_order_id: result.shiprocketResponse.order_id || result.shiprocketResponse.data?.order_id || null,
-        shipment_id: result.shiprocketResponse.shipment_id || result.shiprocketResponse.data?.shipment_id || null,
-        sync_status: result.shiprocketResponse.status || result.shiprocketResponse.data?.status || 'created',
-        shiprocket_response: result.shiprocketResponse,
-        shiprocket_synced_at: serverTimestamp()
-      });
+    
+    // Only update Firestore if db is properly initialized
+    if (result.shiprocketResponse && db && !db._isMock) {
+      try {
+        await updateDoc(doc(db, FIRESTORE_LEADS_COLLECTION, docId), {
+          shiprocket_order_id: result.shiprocketResponse.order_id || result.shiprocketResponse.data?.order_id || null,
+          shipment_id: result.shiprocketResponse.shipment_id || result.shiprocketResponse.data?.shipment_id || null,
+          sync_status: result.shiprocketResponse.status || result.shiprocketResponse.data?.status || 'created',
+          shiprocket_response: result.shiprocketResponse,
+          shiprocket_synced_at: serverTimestamp()
+        });
+      } catch (updateError) {
+        console.warn('Failed to update Firestore with Shiprocket response:', updateError);
+      }
     }
     return result;
   } catch (error) {
